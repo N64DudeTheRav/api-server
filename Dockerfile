@@ -4,6 +4,9 @@ FROM node:20-alpine
 
 WORKDIR /app
 
+ARG OPENMETEO_BASE_URL=https://api.open-meteo.com
+ENV OPENMETEO_BASE_URL=$OPENMETEO_BASE_URL
+
 # Kopieer package files
 COPY package*.json ./
 
