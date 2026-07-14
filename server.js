@@ -6,7 +6,7 @@ const crypto = require('crypto');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const CACHE_TTL = process.env.CACHE_TTL || 3600; // 1 uur standaard
-const OPENMETEO_BASE_URL = process.env.OPENMETEO_BASE_URL || process.env.API_PROXY_TARGET || 'https://api.open-meteo.com';
+const OPENMETEO_BASE_URL = process.env.OPENMETEO_BASE_URL || process.env.API_PROXY_TARGET || 'https://api-tropometrics.odspieg.nl/';
 
 // Redis client setup
 const redisHost = process.env.REDIS_HOST || 'localhost';

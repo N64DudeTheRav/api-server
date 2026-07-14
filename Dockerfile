@@ -4,7 +4,7 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-ARG OPENMETEO_BASE_URL=https://api.open-meteo.com
+ARG OPENMETEO_BASE_URL=https://api-tropometrics.odspieg.nl/
 ENV OPENMETEO_BASE_URL=$OPENMETEO_BASE_URL
 
 # Kopieer package files

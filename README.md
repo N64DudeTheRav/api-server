@@ -67,17 +67,17 @@ Configure the server using environment variables:
 | `CACHE_TTL` | Cache time-to-live (seconds) | `3600` |
 | `REDIS_HOST` | Redis hostname | `localhost` |
 | `REDIS_PORT` | Redis port | `6379` |
-| `OPENMETEO_BASE_URL` | Target Open-Meteo-compatible API base URL (can point to a proxy like api.odspieg.nl) | `https://api.open-meteo.com` |
+| `OPENMETEO_BASE_URL` | Target Open-Meteo-compatible API base URL (can point to a proxy like api-tropometrics.odspieg.nl) | `https://api-tropometrics.odspieg.nl/` |
 
-You can override the upstream target at runtime using OPENMETEO_BASE_URL. This makes it possible to run the server against a different API endpoint such as https://api.odspieg.nl.
+You can override the upstream target at runtime using OPENMETEO_BASE_URL. This makes it possible to run the server against a different API endpoint such as https://api-tropometrics.odspieg.nl/.
 
 ### Example: docker run
 
 ```bash
-# Run container pointing at api.odspieg.nl
+# Run container pointing at api-tropometrics.odspieg.nl
 docker run -e REDIS_HOST=redis -p 3000:3000 \
-  -e OPENMETEO_BASE_URL=https://api.odspieg.nl \
-  ghcr.io/<your-org>/api-server:api-odspieg-1
+  -e OPENMETEO_BASE_URL=https://api-tropometrics.odspieg.nl/ \
+  ghcr.io/N64DudeTheRav/api-server:api-tropometrics-1
 ```
 
 ### Example: Kubernetes / ArgoCD snippet
@@ -89,10 +89,10 @@ env:
   - name: REDIS_HOST
     value: redis
   - name: OPENMETEO_BASE_URL
-    value: "https://api.odspieg.nl"
+    value: "https://api-tropometrics.odspieg.nl/"
 ```
 
-This tells the API server to proxy requests to https://api.odspieg.nl (recommended when deploying in k3s/ArgoCD).
+This tells the API server to proxy requests to https://api-tropometrics.odspieg.nl/ (recommended when deploying in k3s/ArgoCD).
 
 ### Example with Custom Settings
 
